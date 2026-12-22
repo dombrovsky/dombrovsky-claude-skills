@@ -26,6 +26,15 @@
       "skills": [
         "./skills/csharp-code-cleanup"
       ]
+    },
+    {
+      "name": "orchestrate",
+      "description": "Architect orchestrator for multi-step work: plans, spawns worker, checker and fix sessions, picks the cheapest model tier and effort per child, and verifies results with sensors and independent checkers. Anthropic verified; OpenAI mapping template.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/orchestrate"
+      ]
     }
   ]
 }

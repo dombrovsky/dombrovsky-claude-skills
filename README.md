@@ -61,6 +61,26 @@ Automated C# code cleanup using ReSharper CLI to fix StyleCop violations and mai
 
 [Full Documentation](skills/csharp-code-cleanup/README.md)
 
+### orchestrate
+
+Runs multi-step work as an architect orchestrator with worker, checker and fix sessions.
+
+**What it does:**
+- Plans the work in a plan file with a ledger of every child session
+- Picks the cheapest model tier and effort that can meet each child's contract
+- Runs deterministic checks before it spends a checker session
+- Verifies important outputs with independent checkers, and bounds the fix loop
+- Proposes a permanent fix for each failure class at the end of a run
+
+**Works with:**
+- Visible VS Code agent-host sessions, or in-process subagents
+- Anthropic models (verified) and OpenAI models (mapping template in `providers.md`)
+
+**Commands:**
+- `/orchestrate <goal>` - Plan and run the work
+
+[Full Documentation](skills/orchestrate/README.md)
+
 ## License
 
 MIT
