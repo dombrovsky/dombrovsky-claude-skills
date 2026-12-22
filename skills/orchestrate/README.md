@@ -1,13 +1,14 @@
 # Orchestrate
 
 An agent skill that runs multi-step work as an architect orchestrator. The orchestrator plans,
-delegates each step to a child session, reviews every result, and verifies the important ones with an
+delegates each coherent outcome to a child session, reviews every result, and verifies the important ones with an
 independent checker.
 
 ## What it does
 
 - Keeps a plan file with a ledger: one row per child, with status, tier, effort and a receipt.
-- Spawns workers, checkers, fix workers and re-checks, each with a narrow contract.
+- Bundles related work and checks, reuses workers for fixes, and groups claims by review gate.
+- Waits for completion callbacks instead of repeatedly reading active chats.
 - Picks the cheapest model tier and effort that can meet each contract. It escalates one tier only
   when a review rejects for reasoning quality.
 - Runs deterministic checks (tests, link checks, recounts) before it spends a checker session.

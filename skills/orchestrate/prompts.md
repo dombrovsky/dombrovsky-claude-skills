@@ -21,6 +21,7 @@ End your final reply with this block, before the callback:
 ```text
 == WHEN YOU FINISH, OR GET BLOCKED ==
 
+Send one callback for the entire assignment, not one per subtask. Do not send progress pings.
 This is your last action, and it is mandatory. The tool is the host `send_message` tool
 (`mcp__host__send_message` in Claude Code). If your tools are deferred, load it first with your
 vendor's tool-loading method (in Claude Code: ToolSearch, query "select:mcp__host__send_message").
@@ -33,7 +34,7 @@ Then call send_message with:
 
 If send_message is not available, end your final reply with the same line and say the callback
 failed. Your final reply is what the orchestrator reads in full, so put your complete report there
-before you send the callback.
+immediately after the callback.
 ```
 
 ## Agent callback block
