@@ -4,7 +4,7 @@ description: Run multi-step work as an orchestrator that plans, delegates cohere
 license: MIT
 metadata:
   author: Volodymyr Dombrovskyi
-  version: "2.2.1"
+  version: "2.2.2"
 ---
 
 # Orchestrate
@@ -50,13 +50,14 @@ Read the setup files in one batch. Do not read this file again if it is already 
    | --- | --- |
    | `create_session`, `send_message`, `get_current_session` from a `host` server | [vscode-host.md](harnesses/vscode-host.md) |
    | `Agent` and `SendMessage` | [claude-code.md](harnesses/claude-code.md) |
+   | Native Codex with `HERDR_ENV=1` and available `herdr` CLI (check once in shell) | [herdr.md](harnesses/herdr.md) (experimental) |
    | `spawn_agent` and `wait_agent` | [codex.md](harnesses/codex.md) |
    | None of these | Stop. Delegation is not supported here. |
 
    The provider is the vendor of your own model: [anthropic.md](providers/anthropic.md) or
    [openai.md](providers/openai.md). If there is no file for it, or the file has no values for your
-   harness, stop and say so. If a tool or a parameter that the harness file names is missing, stop
-   and say which one.
+   harness, stop and say so. Herdr uses the native Codex provider model and effort values. If a tool or a parameter that the harness file names is missing, stop
+   and say which one. For Herdr, check the shell CLI capabilities instead of native spawn tools.
 3. Resolve the profile and any route overrides.
 4. Compare your own model and effort with the `orchestration` route. If yours are weaker, tell the
    user and give the launch command. Continue only if the user accepts it.
