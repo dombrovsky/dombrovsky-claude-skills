@@ -46,6 +46,14 @@ A profile also selects the model and the effort for each assignment. To change t
 
 [profiles.md](profiles.md) has the full format, with overrides for single assignments.
 
+## Decision complexity and recovery
+
+Mechanical edits with a known remedy remain Low. Discovery of a remedy or compatible version uses
+at least Medium effort in Economy; debugging retains its stronger route. An unexpected blocker
+permits one distinct, cheap, authorized recovery before the decision work is reassessed. The
+profile, check gates and verification obligations do not change. Ask before materially costlier
+investigation or model escalation; never bypass access controls.
+
 ## Context lifecycle
 
 Every request processes its whole context again, cached or not. A long run can spend most of its

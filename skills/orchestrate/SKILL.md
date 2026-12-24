@@ -4,7 +4,7 @@ description: Run multi-step work as an orchestrator that plans, delegates cohere
 license: MIT
 metadata:
   author: Volodymyr Dombrovskyi
-  version: "2.2.0"
+  version: "2.2.1"
 ---
 
 # Orchestrate
@@ -119,7 +119,7 @@ Model and effort:
 - Look up assignment + profile in the provider's table. Pass both values explicitly on every spawn.
 - Handle a missing model or effort by the [substitution rules](profiles.md#models-efforts-and-substitutions).
   Ask the user before any substitution that costs more.
-- Escalate one assignment only by the rules in [profiles.md](profiles.md#assignment-escalation).
+- Classify solution discovery separately from implementing a known change. Escalate one assignment only by the rules in [profiles.md](profiles.md#assignment-escalation); retain the profile and its verification gates.
 - If the harness cannot set the model, do not spawn a child that inherits yours. Report the limit.
 
 Update the ledger row to `running` with the child id before your turn ends.
@@ -249,7 +249,8 @@ first. Then:
 
 For a `BLOCKED` child:
 
-- Unblock it with a follow-up, re-scope it, or escalate.
+- Distinguish missing access from inadequate reasoning. Apply the [bounded recovery and assignment escalation](profiles.md#assignment-escalation) rules: one distinct cheap authorized alternative, no repeated failing approach, and a stronger decision assignment only when justified.
+- Unblock it with a follow-up, re-scope it, or escalate. Preserve the worker's evidence rather than repeating discovery.
 - Relay a `needs-user` question to the user. Do not answer it for them.
 - In the VS Code agent host, a child may ask in its own chat. Link the user to that chat.
 

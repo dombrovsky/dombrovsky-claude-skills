@@ -7,7 +7,7 @@
 | `dispatch` | haiku / low | haiku / medium | haiku / high |
 | `orchestration` | sonnet / low | sonnet / medium | opus / high |
 | `inventory` | haiku / low | haiku / low | haiku / low |
-| `exploration` | haiku / low | haiku / medium | sonnet / medium |
+| `exploration` | haiku / medium | haiku / medium | sonnet / medium |
 | `mechanical-edit` | haiku / low | haiku / low | haiku / low |
 | `documentation` | haiku / medium | sonnet / low | sonnet / medium |
 | `implementation` | sonnet / low | sonnet / medium | opus / medium |

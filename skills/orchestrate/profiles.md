@@ -71,12 +71,12 @@ Each provider file in [providers/](providers/) maps assignment + profile to a mo
 | `dispatch` | A route decision |
 | `orchestration` | Plan, contracts, review, integration |
 | `inventory` | Lists, counts, extraction to a fixed schema |
-| `exploration` | How something works, with sources |
-| `mechanical-edit` | A listed edit, a rename, formatting, or a small fix whose cause and change are known |
+| `exploration` | How something works, with sources; include finding a solution or viable version not already specified |
+| `mechanical-edit` | A listed edit, a rename, formatting, or a small fix whose cause **and exact change** are known; not discovering the remedy |
 | `documentation` | Docs from known facts |
 | `implementation` | A behavior change that must be designed, with its tests |
 | `tests` | Tests for existing behavior |
-| `debugging` | A proven root cause, when the cause is not known |
+| `debugging` | Determine an unknown cause or why a fix/restore/build fails, then remediate it |
 | `architecture` | A design position or a decision record |
 | `mechanical-verification` | A check with one right answer: recount, link, quote |
 | `semantic-verification` | A judgment that a claim or a change is correct |
@@ -85,7 +85,8 @@ Each provider file in [providers/](providers/) maps assignment + profile to a mo
 | `synthesis` | One result from several outputs |
 
 - Choose the row by what the assignment must produce, not by the size of the task.
-- When one assignment covers several rows, use the row for its hardest part.
+- Judge **decision complexity**, not edit size: a one-line pin chosen by the user is `mechanical-edit`; choosing the safe patched version for a vulnerable transitive dependency is `exploration` or `debugging`, then a mechanical edit. A requested installation with an identified source and method is mechanical; choosing an alternate retrieval approach after an unexpected failure is not.
+- When one assignment covers several rows, use the row for its hardest part, including solution selection. Do not route an unspecified fix as `mechanical-edit` merely because the final diff might be small.
 - Keep one provider per run.
 
 ## Meet a route
@@ -231,15 +232,44 @@ never skip a required check. No decision uses account limits or spend.
 
 ## Assignment escalation
 
-Any profile may give one assignment a stronger model or more effort. It needs a reason in the
-ledger, from this list:
+Keep the chosen profile and its check gates. Escalate **one assignment**, not the whole run,
+when its decision complexity exceeds the selected cell. Permitted evidence:
 
-- A review or a check rejected the output because of its reasoning.
-- The contract needs judgment that the profile's cell is known to fail.
-- The user asked for it.
+- A review or a check rejected the output because of reasoning, not missing context.
+- The contract requires nontrivial remedy selection, diagnosis or trade-off judgment that the
+  selected cell cannot handle reliably. Recognize this before spawning when the request already
+  makes it clear; do not wait for a failed worker.
+- An unexpected blocker invalidates the known execution approach, or a second attempt encounters
+  the same unresolved failure class after a distinct cheap recovery.
+- The user requested escalation.
 
-Move one step: the next effort level, or the next column. A rejection caused by a bad contract or
-missing context is not a reason. Fix the prompt instead.
+First distinguish a missing fact, missing permission, invalid credentials, or service outage
+from inadequate reasoning. Recover the former within the permitted scope; do not spend more model
+effort on an inaccessible resource. For the latter, move one step (the next effort level or model
+rank), record the evidence, and pass the facts and attempts already gathered. If the current
+session cannot change its model/effort, hand off only through an available explicitly configurable
+route. Never silently pretend that the running model was upgraded.
+
+**Bounded obstacle recovery, before declaring blocked:**
+
+1. Name the failing operation and classify the failure as access/permission, missing input,
+   execution, or unknown solution. An error is evidence about that operation, not proof that the
+   requested outcome is impossible.
+2. Try at most one distinct, low-cost, authorized alternative that directly advances the same
+   objective. For example, use complete API file content when a Git clone is blocked; for a
+   transitive vulnerability, check compatible patched releases of the affected dependency before
+   assuming the parent package must change. Do not repeat unchanged failing commands.
+3. Verify the alternative against the original acceptance criteria. If unavailable, insufficient,
+   or still failing, report the precise blocker and candidate next step. Do not bypass sandbox,
+   permission, authentication, security, or user-imposed investigation limits.
+
+A Low worker may perform that bounded recovery without delegation. A genuinely new solution
+search, a second unresolved blocker, or an altered design should be reassigned at Medium (or the
+next available stronger route) rather than repeatedly attempted at Low. Ask for approval **before**
+a materially costlier model, investigation, or architectural approach under
+[Ask before an expensive path](#ask-before-an-expensive-path). Do not interrupt routine cheap
+recovery or mandatory verification. Treat total completion cost, including retries and user
+interventions, as the objective; never sacrifice correctness or checks for cheaper calls.
 
 ## Ask before an expensive path
 

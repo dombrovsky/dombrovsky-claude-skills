@@ -43,6 +43,14 @@ For every task that changes files, load the dispatch skill first. Skip it for qu
   still does them itself, and Deep's check gates apply.
 - Other direct work reads `SKILL.md`, the policy file and one provider file.
 
+## Decision complexity
+
+Known mechanical edits stay at Low. Finding a safe version, diagnosing an unknown cause, or
+selecting a new method after an unexpected blocker is a decision task even when the eventual edit
+is one line. An authorized cheap fallback may be attempted once before escalation; do not retry
+blindly or treat one failed tool as proof that the outcome is impossible. Economy remains Economy:
+only the affected assignment escalates, with approval before materially costlier work.
+
 ## Profiles are not routes
 
 The profile sets how much the run spends on models and checks. The task sets the route. A `deep`

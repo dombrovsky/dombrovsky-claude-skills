@@ -77,7 +77,9 @@ Done means:
   A1. <a checkable acceptance criterion>
   A2. ...
 Self-correction ceiling: <n, default 3> rounds. If the same check fails twice, stop and report
-BLOCKED with the failure. Do not keep trying.
+BLOCKED with the failure. Do not keep trying. On a new execution blocker, try at most one distinct
+cheap authorized recovery within scope; otherwise report BLOCKED with the failing operation, what
+was tried, and whether the obstacle needs access or stronger solution-selection reasoning.
 
 == OUTPUT ==
 Write only: <output paths>, and your report to <report file>.
@@ -91,7 +93,8 @@ orchestrator owns those.
 - <repo-specific evidence rules, for example: fetch before quoting a figure>
 - Do not decide <open questions>. State the options with their costs.
 - Do not delegate. Do not spawn agents or start sessions, even if you have the tools. If the work
-  is too large for you, report BLOCKED with a proposed split.
+  needs nontrivial diagnosis or remedy selection beyond the assigned model/effort, report BLOCKED
+  with the decisive evidence and recommended escalation; do not repeatedly guess at Low.
 - [host] You may ask the user in this chat only when the answer changes what you produce. Wait for it.
 - [agent] You cannot ask the user. If an answer only the user can give changes what you produce,
   stop and report BLOCKED with the question in needs-user.

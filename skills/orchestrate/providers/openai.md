@@ -7,7 +7,7 @@
 | `dispatch` | gpt-6-luna / low | gpt-6-luna / medium | gpt-6-luna / high |
 | `orchestration` | gpt-6.2-sol / low | gpt-6.2-sol / medium | gpt-6.3-astra / high |
 | `inventory` | gpt-6-luna / low | gpt-6-luna / low | gpt-6-luna / low |
-| `exploration` | gpt-6-luna / low | gpt-6-luna / medium | gpt-6.2-sol / medium |
+| `exploration` | gpt-6-luna / medium | gpt-6-luna / medium | gpt-6.2-sol / medium |
 | `mechanical-edit` | gpt-6-luna / low | gpt-6-luna / low | gpt-6-luna / low |
 | `documentation` | gpt-6.1-terra / low | gpt-6.1-terra / medium | gpt-6.2-sol / medium |
 | `implementation` | gpt-6.2-sol / low | gpt-6.2-sol / medium | gpt-6.3-astra / medium |

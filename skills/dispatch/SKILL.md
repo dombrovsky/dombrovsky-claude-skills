@@ -4,7 +4,7 @@ description: Route a task to the smallest execution that can do it well - direct
 license: MIT
 metadata:
   author: Volodymyr Dombrovskyi
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Dispatch
@@ -35,13 +35,14 @@ such as a file listing or a search. Do not read the codebase to classify.
 | Signal | Low | High |
 | --- | --- | --- |
 | Scope | One place, or one repeated edit | Several components or deliverables |
-| Complexity | The change is known | The cause or the design must be worked out |
+| Decision complexity | Exact safe change and method are specified | Cause, remedy, compatible version, or fallback method must be selected |
 | Risk | Easy to revert, covered by checks | A high-risk claim (see the policy file in §4) |
 | Ambiguity | One reading | Different readings give different results |
 | Independent workstreams | One | Two or more that do not need each other's context |
 
 Name the assignment that the work needs: the row of its hardest part in the assignment table of
-the policy file.
+the policy file. A small eventual diff does not make unknown solution selection a mechanical edit.
+If a task asks you to **find** a safe fix, classify the discovery, not the edit that might follow.
 
 ## 4. Resolve the profile and the route
 
@@ -141,10 +142,10 @@ receipts.
 
 | Evidence | Change |
 | --- | --- |
-| The same check fails twice for a reason you cannot explain | Direct → one agent |
+| A known, cheap recovery resolves an execution obstacle | Stay on the route; verify the original criteria |
+| An unexpected blocker invalidates the method, or solution choice proves nontrivial | Reclassify the remaining decision work; hand off to a sufficient model/effort when needed |
+| The same failure class remains after one distinct cheap recovery | Escalate the decision work once; do not retry blindly |
 | The work splits into independent parts, or into stages that need acceptance | Direct or one agent → orchestrate |
 | A high-risk claim appears | Add an independent check |
 
-Pass on what was tried and the failing output. Do not restart discovery. Escalate at most once per
-step, and tell the user the reason. Never change the profile. If it costs materially more and the
-user has not set the route, ask first, as the policy file's "Ask before an expensive path" says.
+Follow [bounded obstacle recovery](../orchestrate/profiles.md#assignment-escalation) before claiming the outcome is impossible. A failed clone need not prevent an authorized API retrieval; a failed build is not proof that no compatible fix exists. Distinguish access limits from reasoning difficulty, and never bypass permissions. Pass on what was tried and the failing output; do not restart discovery. Escalate at most once per step, and tell the user why. Never change the profile. Ask before a materially costlier path under [Ask before an expensive path](../orchestrate/profiles.md#ask-before-an-expensive-path).

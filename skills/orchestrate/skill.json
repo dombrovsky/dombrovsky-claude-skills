@@ -1,6 +1,6 @@
 {
   "name": "orchestrate",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Architect orchestrator that plans multi-step work, delegates to worker, checker and fix agents with explicit model and effort per assignment, and verifies by risk under an Economy, Balanced or Deep profile",
   "author": "Volodymyr Dombrovskyi",
   "type": "prompt",
