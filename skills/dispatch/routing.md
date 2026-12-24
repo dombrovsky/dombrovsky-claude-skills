@@ -8,9 +8,11 @@ Read this only for the one-agent route, the orchestrate route, or an independent
 | --- | --- |
 | `create_session`, `send_message`, `get_current_session` from a `host` server | [vscode-host.md](../orchestrate/harnesses/vscode-host.md) |
 | `Agent` and `SendMessage` | [claude-code.md](../orchestrate/harnesses/claude-code.md) |
+| Native Codex with `HERDR_ENV=1` and available `herdr` CLI (check once in shell) | [herdr.md](../orchestrate/harnesses/herdr.md) (experimental) |
 | `spawn_agent` and `wait_agent` | [codex.md](../orchestrate/harnesses/codex.md) |
 | None of these | No delegation. If your model meets the route, do the work directly. If not, tell the user, and give the route model. |
 
+Take the first match. Herdr uses the native Codex provider model and effort values.
 Read the harness file. Spawn every child as a leaf, with the runtime restriction that the file
 names.
 
