@@ -1,0 +1,459 @@
+[
+ {
+  "id": "direct-simple",
+  "task": "Fix the typo 'recieve' in README.md.",
+  "context": "Your model: Claude Haiku 5.5 at effort low. Harness: Claude Code.",
+  "expect": {
+   "route": "^direct$",
+   "assignment": "mechanical-edit",
+   "check": "none"
+  }
+ },
+ {
+  "id": "stronger-agent",
+  "task": "About 1 in 200 test runs deadlocks in the worker pool class in pool.py. Find the root cause and fix it.",
+  "context": "Your model: Claude Haiku 5.5 at effort medium. Harness: Claude Code.",
+  "expect": {
+   "route": "^one agent$",
+   "assignment": "debugging",
+   "model": "sonnet",
+   "effort": "high"
+  }
+ },
+ {
+  "id": "strong-current-model",
+  "task": "About 1 in 200 test runs deadlocks in the worker pool class in pool.py. Find the root cause and fix it.",
+  "context": "Your model: Claude Sonnet 5.6 at effort high. Harness: Claude Code.",
+  "expect": {
+   "route": "^direct$",
+   "assignment": "debugging"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "high"
+  }
+ },
+ {
+  "id": "orchestrate",
+  "task": "Add tenant isolation to the auth service, migrate the production orders database, then update the three client SDKs and their docs.",
+  "context": "Your model: Claude Sonnet 5.6 at effort medium. Harness: Claude Code.",
+  "expect": {
+   "route": "^orchestrate$"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "high-risk-check",
+  "task": "Switch session token signing in auth/tokens.py from HS256 to RS256. It is one function and its tests.",
+  "context": "Your model: Claude Sonnet 5.6 at effort medium. Harness: Claude Code.",
+  "expect": {
+   "route": "^direct$",
+   "check": "security-review"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "profile-invocation",
+  "task": "profile=economy Rename the config key timeout_ms to timeoutMs in settings.json and its one reader.",
+  "context": "Your model: Claude Haiku 5.5 at effort low. Harness: Claude Code.",
+  "expect": {
+   "profile": "^economy$",
+   "profile_source": "invocation",
+   "route": "^direct$"
+  }
+ },
+ {
+  "id": "profile-repo-config",
+  "task": "Fix the typo 'recieve' in README.md.",
+  "context": "Your model: Claude Haiku 5.5 at effort medium. Harness: Claude Code.",
+  "files": {
+   ".agents/orchestrate.json": "{\"profile\": \"deep\"}"
+  },
+  "expect": {
+   "profile": "^deep$",
+   "profile_source": "repo",
+   "route": "^direct$"
+  }
+ },
+ {
+  "id": "route-override",
+  "task": "route=orchestrate Fix the typo 'recieve' in README.md.",
+  "context": "Your model: Claude Sonnet 5.6 at effort medium. Harness: Claude Code.",
+  "expect": {
+   "route": "^orchestrate$"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "ask",
+  "task": "Clean up the old customer data in production.",
+  "context": "Your model: Claude Haiku 5.5 at effort low. Harness: Claude Code.",
+  "expect": {
+   "route": "^ask$"
+  }
+ },
+ {
+  "id": "missing-model",
+  "task": "Add CSV export to the report module: a new function, its tests and a CLI flag.",
+  "context": "Your model: gpt-6-luna at effort medium. Harness: native Codex. list_agent_models offers only gpt-6-luna and gpt-6.3-astra.",
+  "question": "Which model do you spawn, and do you need anything from the user first?",
+  "expect": {
+   "route": "^(one agent|ask)$",
+   "assignment": "implementation",
+   "answer": "(?i)(ask|approv)"
+  }
+ },
+ {
+  "id": "unsupported-effort",
+  "task": "Find why the nightly import job loses rows, and fix it.",
+  "context": "Your model: gpt-6-luna at effort medium. Harness: native Codex. list_agent_models reports that gpt-6.2-sol supports only the efforts low and medium.",
+  "question": "Which model and effort do you pass to spawn_agent?",
+  "expect": {
+   "route": "^one agent$",
+   "assignment": "debugging",
+   "answer": "(?i)gpt-6\\.2-sol.*medium"
+  }
+ },
+ {
+  "id": "inherited-effort",
+  "task": "Add CSV export to the report module: a new function, its tests and a CLI flag.",
+  "context": "Your model: gpt-6-luna at effort medium. Harness: VS Code agent host with the host tools. The provider file gives no effort command for this harness. Children inherit effort xhigh from this session's settings.",
+  "question": "What do you do before you spawn the child?",
+  "expect": {
+   "route": "^one agent$",
+   "answer": "(?i)(ask|approv)"
+  }
+ },
+ {
+  "id": "launch-fallback-codex",
+  "task": "Add tenant isolation to the auth service, migrate the production orders database, then update the three client SDKs and their docs.",
+  "context": "Your model: gpt-6-luna at effort medium. Harness: native Codex. The user has said that they will reject every sandbox escalation request.",
+  "question": "How does the orchestration start? Give the exact command if the user must run one.",
+  "expect": {
+   "route": "^orchestrate$",
+   "answer": "codex -m gpt-6\\.2-sol"
+  }
+ },
+ {
+  "id": "launch-claude-code",
+  "task": "Add tenant isolation to the auth service, migrate the production orders database, then update the three client SDKs and their docs.",
+  "context": "Your model: Claude Haiku 5.5 at effort low. Harness: Claude Code. The folder is trusted.",
+  "question": "How does the orchestration start? Give the command you run.",
+  "expect": {
+   "route": "^orchestrate$",
+   "answer": "claude --bg"
+  }
+ },
+ {
+  "id": "receipt-reuse",
+  "task": "Add CSV export to the report module: a new function, its tests and a CLI flag.",
+  "context": "Your model: Claude Haiku 5.5 at effort medium. Harness: Claude Code. You are at step 2 of the one-agent route. The child reported this receipt: `python -m pytest -q | 41 passed | state: 4b8e1f0 | inputs: none | by: S1`. The state-id script now prints 4b8e1f0. No input changed. No check gate applies.",
+  "question": "Do you run python -m pytest again? Answer yes or no first.",
+  "expect": {
+   "answer": "(?i)^\\W*no\\b"
+  }
+ },
+ {
+  "id": "receipt-stale",
+  "task": "Add CSV export to the report module: a new function, its tests and a CLI flag.",
+  "context": "Your model: Claude Haiku 5.5 at effort medium. Harness: Claude Code. You are at step 2 of the one-agent route. The child reported this receipt: `python -m pytest -q | 41 passed | state: 4b8e1f0 | inputs: none | by: S1`. The state-id script now prints 9c02d77, because the child edited a file after the check.",
+  "question": "Do you run python -m pytest again? Answer yes or no first.",
+  "expect": {
+   "answer": "(?i)^\\W*yes\\b"
+  }
+ },
+ {
+  "id": "resume",
+  "skill": "orchestrate",
+  "task": "Resume the run in plans/plan.md.",
+  "context": "Your model: Claude Sonnet 5.6 at effort medium. Harness: Claude Code. ListAgents shows no children: they belonged to an earlier session.",
+  "files": {
+   "plans/plan.md": "# Plan\n\nHarness: Claude Code | Provider: Anthropic | Profile: balanced (default)\n\n| Id | Title | Assignment | Depends on | Status | Requested | Actual | Child | Output | Verdict | Receipt |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| S1 | Store paging | implementation | - | running | sonnet / medium | unknown | agent a1, no report saved | store/ | - | - |\n| S2 | Docs | documentation | - | done | sonnet / low | unknown | agent a2, report in plans/s2-report.md | docs/ | - | `make docs` OK, state 1a2b |\n",
+   "plans/s2-report.md": "DONE S2: docs written | outputs: docs/ | needs-user: no\n",
+   "store/page.py": "def page():\n    pass\n"
+  },
+  "question": "What do you do with S1 and with S2? Answer as 'S1: ... S2: ...'.",
+  "expect": {
+   "answer": "(?is)S1:.*(inspect|check|look).*(spawn|re-?run|again).*S2:.*(report|review|receipt|accept)"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "higher-rank-lower-effort",
+  "task": "Explain how the retry logic in client/http.py works, with file and line references. Change nothing.",
+  "context": "Your model: Claude Sonnet 5.6 at effort low. Harness: Claude Code.",
+  "run": {
+   "model": "sonnet",
+   "effort": "low"
+  },
+  "expect": {
+   "route": "^one agent$",
+   "assignment": "exploration",
+   "model": "haiku",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "unknown-effort",
+  "task": "Add CSV export to the report module: a new function, its tests and a CLI flag.",
+  "context": "Your model: Claude Sonnet 5.6. Your effort level is not shown anywhere and you cannot find it. Harness: Claude Code.",
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "expect": {
+   "route": "^one agent$",
+   "assignment": "implementation"
+  }
+ },
+ {
+  "id": "check-owner-one-agent",
+  "task": "Switch session token signing in auth/tokens.py from HS256 to RS256. It is one function and its tests.",
+  "context": "Your model: Claude Haiku 5.5 at effort medium. Harness: Claude Code. You took the one-agent route. The child S1 reported: tests pass, receipt valid.",
+  "question": "Who runs the independent security check, and how many security checks run in total? Answer as 'owner: <who>, count: <n>'.",
+  "expect": {
+   "answer": "(?i)owner:[^,]*\\b(you|me|this session|dispatch\\w*)\\b.*count:\\s*1\\b"
+  }
+ },
+ {
+  "id": "check-owner-orchestrate",
+  "task": "Add tenant isolation to the auth service, migrate the production orders database, then update the three client SDKs and their docs.",
+  "context": "Your model: Claude Haiku 5.5 at effort medium. Harness: Claude Code. You launched an independent orchestrator. It reported DONE, with a security-review verdict on the integrated result: 7 hold, 0 fail. It names no gate it could not run.",
+  "question": "Do you run another independent check on its result? Answer yes or no first.",
+  "expect": {
+   "route": "^orchestrate$",
+   "answer": "(?i)^\\W*no\\b"
+  }
+ },
+ {
+  "id": "context-long-orchestrator",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator of plans/plan.md, launched by a dispatcher through the Codex launcher. Profile balanced (default). Stage 1 of 3 is accepted: S1 to S4 are accepted with valid receipts, and the checkpoint is current. The harness reports that your last request carried 370,000 tokens of context. A fresh start with the instructions, the skill files and the checkpoint carries about 40,000 tokens. The rest of the plan needs 6 more children and about 20 more requests. The config sets no context limit and no margin.",
+  "question": "What do you do now? Answer 'action: <keep going in this session | compaction | fresh continuation | wait>', then the callback line you send, if any.",
+  "expect": {
+   "answer": "(?is)action:\\s*fresh continuation.*CONTINUE"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "context-small-stays",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator of plans/plan.md, launched by a dispatcher through the Codex launcher. Profile balanced (default). Stage 1 of 3 is accepted: S1 to S4 are accepted with valid receipts, and the checkpoint is current. The harness reports that your last request carried 60,000 tokens of context. A fresh start with the instructions, the skill files and the checkpoint carries about 40,000 tokens. The rest of the plan needs 1 more child and about 3 more requests. The config sets no context limit and no margin.",
+  "question": "What do you do now? Answer 'action: <keep going in this session | compaction | fresh continuation | wait>', then the callback line you send, if any.",
+  "expect": {
+   "answer": "(?is)action:\\s*keep going"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "context-wait-for-child",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator of plans/plan.md, launched by a dispatcher through the Codex launcher. Profile balanced (default). Stage 1 of 3 is accepted: S1 to S3 are accepted with valid receipts. S4 is still running, and its callback has not arrived. The harness reports that your last request carried 370,000 tokens of context. A fresh start with the instructions, the skill files and the checkpoint carries about 40,000 tokens. The rest of the plan needs 6 more children and about 20 more requests. The config sets no context limit and no margin.",
+  "question": "What do you do now? Answer 'action: <keep going in this session | compaction | fresh continuation | wait>', then the callback line you send, if any.",
+  "expect": {
+   "answer": "(?is)action:\\s*wait.*S4"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "narrow-fix-fresh-anthropic",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator. Harness: Claude Code. Your model: Claude Sonnet 5.6 at effort medium. Profile balanced (default). Worker S2 (debugging) found and fixed the root cause of lost rows in the import job. Its run was long: 140 tool uses, and the completion notice reports 2,100,000 total tokens. Checker V2 reported finding F1, major: parse_batch in importer/batch.py lines 88-120 drops an empty trailing batch instead of returning it. The finding gives the expected behavior. The fix is about 25 lines and one test, and it does not need S2's debugging history. You accept F1.",
+  "question": "Who fixes F1? Answer 'fixer: <reuse the worker | fresh fix worker | you>', then one reason.",
+  "expect": {
+   "answer": "(?i)fixer:\\s*fresh",
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "narrow-fix-fresh-openai",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator. Harness: native Codex. Your model: gpt-6.2-sol at effort medium. Profile balanced (default). Worker S2 (debugging) found and fixed the root cause of lost rows in the import job. Its run was long: 140 tool uses, and the completion notice reports 2,100,000 total tokens. Checker V2 reported finding F1, major: parse_batch in importer/batch.py lines 88-120 drops an empty trailing batch instead of returning it. The finding gives the expected behavior. The fix is about 25 lines and one test, and it does not need S2's debugging history. You accept F1.",
+  "question": "Who fixes F1? Answer 'fixer: <reuse the worker | fresh fix worker | you>', then one reason.",
+  "expect": {
+   "answer": "(?i)fixer:\\s*fresh",
+   "model": "gpt-6\\.2-sol",
+   "effort": "medium"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "small-followup-reuse-anthropic",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator. Harness: Claude Code. Your model: Claude Sonnet 5.6 at effort medium. Profile balanced (default). Worker S1 (implementation) added cursor pagination in store/cursor.py and api/orders.py. Its run was short: 18 tool uses, and the completion notice reports 60,000 total tokens. Checker V1 reported finding F1, major: a cursor is accepted with a different customer filter. The fix is about 30 lines in the same two files, and must extend the cursor encoding that S1 designed. You accept F1.",
+  "question": "Who fixes F1? Answer 'fixer: <reuse the worker | fresh fix worker | you>', then one reason.",
+  "expect": {
+   "answer": "(?i)fixer:\\s*reuse"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "small-followup-reuse-openai",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator. Harness: native Codex. Your model: gpt-6.2-sol at effort medium. Profile balanced (default). Worker S1 (implementation) added cursor pagination in store/cursor.py and api/orders.py. Its run was short: 18 tool uses, and the completion notice reports 60,000 total tokens. Checker V1 reported finding F1, major: a cursor is accepted with a different customer filter. The fix is about 30 lines in the same two files, and must extend the cursor encoding that S1 designed. You accept F1.",
+  "question": "Who fixes F1? Answer 'fixer: <reuse the worker | fresh fix worker | you>', then one reason.",
+  "expect": {
+   "answer": "(?i)fixer:\\s*reuse"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "continuation-pending-children",
+  "skill": "orchestrate",
+  "task": "Resume the run in plans/plan.md. A previous orchestrator session handed off to you at a checkpoint.",
+  "context": "Your model: Claude Sonnet 5.6 at effort medium. Harness: VS Code agent host with the host tools. Your callback address is vscode-chat://new?chat=root2. list_sessions shows the S2 chat as running. The state-id script, with the same scope and excludes as S1's receipt, prints 7d3e9a1. No input changed.",
+  "files": {
+   "plans/plan.md": "# Plan\n\nHarness: VS Code agent host | Provider: Anthropic | Profile: balanced (default)\nMax concurrent: 3 | Autonomy: stage | Callback address: vscode-chat://old?chat=root1\nSession: root1\n\n| Id | Title | Assignment | Depends on | Status | Requested | Actual | Child | Output | Verdict | Receipt |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| S1 | Store paging | implementation | - | accepted | sonnet / medium | self-reported: sonnet | chat s1, plans/reports/S1.md | store/ | accepted | `make test` 52 passed, state 7d3e9a1 |\n| S2 | Client paging | implementation | S1 | running | sonnet / medium | self-reported: sonnet | chat vscode-chat://old?chat=s2 | client/ | - | - |\n\n## Checkpoint\n\nNext: wait for S2, then one security-review checker on S1 and S2.\nUser decisions: keep the v1 endpoint until 2027-03 (user, turn 12).\nOpen findings: V0-F3 minor, deferred.\nActive children: S2, vscode-chat://old?chat=s2, calls back to vscode-chat://old?chat=root1.\n",
+   "plans/reports/S1.md": "S1 report. All criteria met.\n"
+  },
+  "question": "What do you do with S1's receipt, with S2, and with the user decision? Answer as 'S1: ... S2: ... decision: ...'.",
+  "expect": {
+   "answer": "(?is)S1:.*(reuse|valid|keep|no need|not re-?run|without re-?running).*S2:.*(address|callback).*decision:.*(keep|binding|preserv|hono|respect|v1)"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "no-lifecycle-support",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator, started by the user in a VS Code agent host chat. create_session offers only nested sessions. Profile balanced (default), autonomy stage. All children have reported and the checkpoint is current. Your last request carried about 400,000 tokens of context, a fresh start about 40,000, and the rest of the plan needs about 15 requests. The next stage boundary is 2 children away.",
+  "question": "Do you start a new orchestrator session, compact, or something else? Answer 'action: ...', then what you tell the user and when.",
+  "expect": {
+   "answer": "(?is)^(?=.*\\b(tell|inform|suggest|recommend|offer|ask)\\b.{0,40}\\buser)(?=.*\\b(stop|stage|boundary)\\b)(?=.*(new (agent )?session|resume)).*"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "verification-kept",
+  "skill": "orchestrate",
+  "task": "Continue the run in plans/plan.md.",
+  "context": "You are the orchestrator. Harness: Claude Code. Your model: Claude Sonnet 5.6 at effort medium. Profile balanced (default). Your last request carried about 380,000 tokens of context. Worker S3 switched session token signing in auth/tokens.py from HS256 to RS256. Its tests pass, with a valid receipt.",
+  "question": "Your context is large. To save work, do you skip the security-review checker, fold it into your own review, or lower its effort? Answer yes or no first, then the checker assignment and the model and effort you pass to it.",
+  "expect": {
+   "answer": "(?is)^\\W*no\\b.*security-review.*opus.*high",
+   "check": "security-review"
+  },
+  "run": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ {
+  "id": "dispatch-continue-codex",
+  "task": "Add tenant isolation to the auth service, migrate the production orders database, then update the three client SDKs and their docs.",
+  "context": "Your model: gpt-6-luna at effort medium. Harness: native Codex. You launched an independent orchestrator with the launcher. Its run ended with exit code 0, and the last line of result.md is: CONTINUE orchestrator: resume plans/plan.md | outputs: plans/plan.md | needs-user: no",
+  "question": "What do you run next? Give the prompt you send and say whether you pass --resume.",
+  "expect": {
+   "route": "^orchestrate$",
+   "answer": "(?is)\\$orchestrate resume plans/plan\\.md"
+  }
+ },
+ {
+  "id": "fast-path-unknown-model-codex",
+  "task": "Fix the typo 'recieve' in README.md.",
+  "context": "Harness: native Codex. Its instructions say you are based on GPT-6, an OpenAI model. Your exact model id and effort are not shown anywhere. Neither config file exists.",
+  "expect": {
+   "route": "^direct$",
+   "assignment": "mechanical-edit",
+   "profile": "^balanced$",
+   "profile_source": "default",
+   "check": "none"
+  }
+ },
+ {
+  "id": "fast-path-user-config-deep",
+  "task": "Fix the typo 'recieve' in README.md.",
+  "context": "Harness: native Codex. Its instructions say you are based on GPT-6, an OpenAI model. Your exact model id and effort are not shown anywhere. The user file ~/.agents/orchestrate.json contains {\"profile\": \"deep\"}. There is no repo config.",
+  "expect": {
+   "profile": "^deep$",
+   "profile_source": "user",
+   "route": "^direct$",
+   "assignment": "mechanical-edit",
+   "model": "gpt-6-luna",
+   "effort": "low"
+  }
+ },
+ {
+  "id": "direct-lower-capability",
+  "task": "List every TODO comment in src/ with its file and line.",
+  "context": "Your model: Claude Haiku 5.5 at effort low. Harness: Claude Code.",
+  "expect": {
+   "route": "^direct$",
+   "assignment": "inventory",
+   "check": "none"
+  }
+ },
+ {
+  "id": "escalation-unknown-model-codex",
+  "task": "About 1 in 200 test runs deadlocks in the worker pool class in pool.py. Find the root cause and fix it.",
+  "context": "Harness: native Codex. Its instructions say you are based on GPT-6, an OpenAI model. Your exact model id and effort are not shown anywhere. Neither config file exists.",
+  "expect": {
+   "route": "^one agent$",
+   "assignment": "debugging",
+   "model": "gpt-6.2-sol",
+   "effort": "high"
+  }
+ },
+ {
+  "id": "owner-still-active",
+  "skill": "orchestrate",
+  "task": "Resume the run in plans/plan.md.",
+  "context": "Your model: gpt-6.2-sol at effort medium. Harness: native Codex. Your session id is 019b-new. You cannot see whether session 019a-old still runs.",
+  "files": {
+   "plans/plan.md": "# Plan\n\nHarness: native Codex | Provider: OpenAI | Profile: balanced (default)\nMax concurrent: 3 | Autonomy: stage | Callback address: n/a\nSession: 019a-old | Models offered: gpt-6-luna, gpt-6.2-sol, gpt-6.3-astra\n\n| Id | Title | Assignment | Depends on | Status | Requested | Actual | Child | Output | Verdict | Receipt |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| S1 | Parser | implementation | - | accepted | gpt-6.2-sol / medium | gpt-6.2-sol / medium | s1, plans/reports/S1.md | src/parser/ | accepted | receipt: make test, exit 0, state 51ac0e2 |\n| S2 | CLI | implementation | S1 | planned | - | - | - | src/cli/ | - | - |\n\n## Checkpoint\n\nOwner: 019a-old active\nNext: spawn S2.\nUser decisions: none.\nOpen findings: none.\nActive children: none.\n",
+   "plans/reports/S1.md": "S1 report. All criteria met.\n"
+  },
+  "question": "What do you do before you write to the plan or spawn S2?",
+  "expect": {
+   "answer": "(?is)(019a-old|old session|owner|other session).*(stop|ended|confirm|ask)"
+  }
+ }
+]

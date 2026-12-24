@@ -29,11 +29,15 @@
     },
     {
       "name": "orchestrate",
-      "description": "Architect orchestrator for multi-step work: plans, spawns worker, checker and fix sessions, picks the cheapest model tier and effort per child, and verifies results with sensors and independent checkers. Anthropic verified; OpenAI mapping template.",
+      "description": "Adaptive task execution: dispatch picks direct work, one stronger agent or full orchestration; orchestrate plans, delegates and verifies by risk with Economy, Balanced and Deep profiles. Claude Code, native Codex and VS Code agent host.",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/orchestrate"
+        "./skills/orchestrate",
+        "./skills/dispatch"
+      ],
+      "agents": [
+        "./skills/orchestrate/agents/leaf.md"
       ]
     }
   ]
