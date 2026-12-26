@@ -1,6 +1,6 @@
 {
   "name": "dispatch",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Routes a task to direct execution, one stronger agent, or full orchestration, with minimal discovery",
   "author": "Volodymyr Dombrovskyi",
   "type": "prompt",

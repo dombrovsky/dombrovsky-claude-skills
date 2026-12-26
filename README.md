@@ -109,8 +109,8 @@ Runs multi-step work as an architect orchestrator with worker, checker and fix a
 - Records the known token, time and verification results
 
 **Works with:**
-- Claude Code, native Codex and the VS Code agent host. See
-  [what is tested](skills/orchestrate/README.md#tested) and the [evaluations](evals/README.md).
+- Claude Code, native Codex, the VS Code agent host and Herdr. See
+  [harnesses](skills/orchestrate/README.md#harnesses) and the [evaluations](evals/README.md).
 
 **Commands:**
 - `/orchestrate <goal>` - Plan and run the work

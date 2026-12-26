@@ -7,6 +7,7 @@ block just before it.
 | --- | --- | --- |
 | VS Code agent host | [Host](#host-callback-block) | `[host]` |
 | Claude Code, native Codex | [Agent](#agent-callback-block) | `[agent]` |
+| Herdr | [hc](#hc-callback-block) | `[agent]` |
 
 Keep the contract short. List criteria and commands, not background. Drop a line that does not apply.
 Give facts and paths in KNOWN CONTEXT, not file contents or logs. `<report file>` is
@@ -56,6 +57,23 @@ immediately after the callback.
 Your final reply is your report to the orchestrator. End it with one line in this format:
   <KIND> <id>: <one-line status> | outputs: <paths or none> | needs-user: <no | the question>
 KIND is DONE when the work is complete, BLOCKED when you cannot continue, VERDICT for a check.
+```
+
+## hc callback block
+
+```text
+== WHEN YOU FINISH, OR GET BLOCKED ==
+
+Send one callback for the entire assignment, not one per subtask. Do not send progress pings.
+1. Write your compact final reply (criteria, doubts, receipt and the callback line) to
+   <completion file>. This is your last file write.
+2. Run this shell command. It is your last action, and it is mandatory:
+     hc send <orchestrator callback address> "<callback line>"
+   The callback line has this format:
+     <KIND> <id>: <one-line status> | outputs: <paths or none> | needs-user: <no | the question>
+   KIND is DONE when the work is complete, BLOCKED when you cannot continue, VERDICT for a check.
+   Use straight quotes. Do not put double quotes inside the line.
+3. End your final reply with the same line. If hc send fails, say so.
 ```
 
 ## Worker prompt

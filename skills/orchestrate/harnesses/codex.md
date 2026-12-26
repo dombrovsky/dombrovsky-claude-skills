@@ -27,7 +27,7 @@ Codex needs no Copilot or VS Code tools.
   request. Always set both values.
 - Some models select an older set of agent tools. If `spawn_agent` has no `model` parameter, explicit
   routing is not available. Do not spawn.
-- The model does not see its own model id or effort (observed in 0.180.0). Treat them as unknown
+- The model does not see its own model id or effort. Treat them as unknown
   unless the user states them.
 - `spawn_agent` does not report the actual model of a child. `codex-usage` reads it from the
   rollout files ([Metrics](#metrics)).
@@ -60,18 +60,17 @@ sh <skill>/scripts/codex-usage.sh <root session id>
 - Notes name what the values cannot show: `restarts`, `compactions`, lines `skipped` (an unfinished
   last line), and `forked` (the file may hold copied history).
 - The root session id is the launcher's `session-id` line. In an interactive root, it is
-  `CODEX_THREAD_ID` in the shell, if set (in the 0.180.0 binary, not tested). Otherwise record
-  `unknown`.
+  `CODEX_THREAD_ID` in the shell, if set. Otherwise record `unknown`.
 - A rollout of the session that is neither the root nor a child, for example a reviewer, prints as
   `other:<source>`. Keep it out of the root and the children.
-- `turn.completed` in `codex exec --json` counts the root's requests only (observed in 0.180.0). Do
+- `turn.completed` in `codex exec --json` counts the root's requests only. Do
   not add the children to it.
 
 ## Context
 
 | Capability | Support |
 | --- | --- |
-| Compaction | Automatic. No agent tool starts it. In interactive Codex, the user can run `/compact`. Not tested here. |
+| Compaction | Automatic. No agent tool starts it. In interactive Codex, the user can run `/compact`. |
 | Fresh continuation | A launched orchestrator: supported. It ends with `CONTINUE`, and the dispatcher launches a new run ([codex-launch.md](codex-launch.md#stops-questions-and-recovery)). Interactive Codex: at a stop, tell the user to run `/new`, then `$orchestrate resume <plan file>`. |
 | Children at a checkpoint | Children belong to the session that started them. A safe checkpoint has no running child. |
 | Child context size | Not shown |

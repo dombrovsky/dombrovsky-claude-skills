@@ -4,7 +4,7 @@ description: Route a task to the smallest execution that can do it well - direct
 license: MIT
 metadata:
   author: Volodymyr Dombrovskyi
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Dispatch
@@ -24,7 +24,7 @@ route, and every child gets them.
 
 | The user says | Do |
 | --- | --- |
-| `route=direct`, `route=agent`, `route=orchestrate`, or the same in words | Use that route in §5, even when the task looks small. Still do §3 and §4 for the assignment and the checks. |
+| `route=direct`, `route=agent`, `route=orchestrate`, or the same in words | Use that route in §5, even when the task looks small. Still do §3 and §4 for the assignment and the checks. A route override never skips [routing.md](routing.md). Do not load the `orchestrate` skill before §6. |
 | `profile=economy`, `profile=balanced`, `profile=deep` | Use that profile in §4. It never changes the route. |
 
 ## 3. Classify
@@ -93,7 +93,7 @@ Take the first row that matches.
 | --- | --- |
 | The route the user named | The user gave a route override (§2). It wins over every row below. |
 | Ask one question | High ambiguity that a lookup cannot settle, and a wrong guess is expensive. Or viable routes differ materially in cost, and the user's preference is unknown: give options and a recommendation. |
-| **Orchestrate** | Two or more independent workstreams, or dependent stages that each need acceptance |
+| **Orchestrate** | Two or more independent workstreams, or dependent stages that each need acceptance. Go to the "Orchestrate" section of [routing.md](routing.md). Do not open the `orchestrate` skill first. |
 | **Direct** | Your model and effort meet the assignment's route from §4. A stronger model than the route needs also meets it: do the work yourself, do not hand it down. |
 | **One agent** | Your model or effort does not meet the route |
 
@@ -118,8 +118,10 @@ the receipt line, and keeps the full log in a file.
 **One agent or orchestrate.** Read [routing.md](routing.md) first, then follow the section for the
 route. Do not start either route from memory.
 
-- Orchestrate in this session only if your model meets the `orchestration` route. Otherwise
+- Orchestrate in this session only if your model meets the `orchestration` route. Look up that
+  route in the provider file and compare it by the §4 table. Otherwise
   [routing.md](routing.md) says how to start an independent orchestrator or what to tell the user.
+  A Haiku dispatcher never meets an `orchestration` route of Sonnet or Opus.
 - When an orchestrator that you started calls back, read the "Orchestrate" section of
   [routing.md](routing.md) again. `CONTINUE` needs a new launch, not a resume of the old session.
 

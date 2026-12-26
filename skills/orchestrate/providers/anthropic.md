@@ -43,11 +43,30 @@ approval.
 | Harness | Model value | Effort |
 | --- | --- | --- |
 | Claude Code | `haiku`, `sonnet`, `opus` | The spawn tool's effort value |
+| Herdr | `--model haiku`, `--model sonnet`, `--model opus` on the agent command ([Herdr](#herdr)) | `--effort <level>` on the same command |
 | VS Code agent host | `@provider=anthropic:haiku`, `@provider=anthropic:sonnet`, `@provider=anthropic:opus` | First message `/effort <level>` alone |
 
 - In the VS Code agent host, raw model ids fail validation. A display name can route to another
   provider that lists the same model.
 - A model that does not support a level runs at the highest level it supports below it.
+
+## Herdr
+
+| Item | Value |
+| --- | --- |
+| Agent command | `claude --model <model> --effort <effort> --disallowed-tools Agent Workflow -- "<first message>"` |
+| Leaf restriction | `--disallowed-tools Agent Workflow` removes native subagents and workflows |
+| Verify model and effort | `hc read <name> --lines 0`. The start banner reads `<Model> <version> with <effort> effort`. |
+| Effort override | `CLAUDE_CODE_EFFORT_LEVEL` wins over `--effort` |
+| Skill command | `/orchestrate`, or `/orchestrate:orchestrate` from a plugin |
+| Fresh continuation | `/clear`, then `/orchestrate resume <plan file>` |
+| Allow rule for `hc run` | `Bash(hc run:*)` and `Bash(MSYS_NO_PATHCONV=1 hc run:*)` in `permissions.allow` |
+| Usage source | `~/.claude/projects/<cwd slug>/<session id>.jsonl`. Each assistant line has `message.usage`. Count distinct `message.id` values for requests. |
+
+- `--disallowed-tools` takes several values. End it with `--`, or the first message becomes a tool
+  name.
+- Auto mode can deny an `hc run` that starts agents, as "Undermining Oversight". The allow
+  rule prevents that. Only the user adds it.
 
 ## Version pins
 

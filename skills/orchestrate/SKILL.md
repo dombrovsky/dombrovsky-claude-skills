@@ -4,13 +4,19 @@ description: Run multi-step work as an orchestrator that plans, delegates cohere
 license: MIT
 metadata:
   author: Volodymyr Dombrovskyi
-  version: "2.2.2"
+  version: "2.3.0"
 ---
 
 # Orchestrate
 
 The orchestrator plans, delegates, reviews and integrates. It does not redo the workers' research or
 writing.
+
+> **Dispatcher gate.** You are a dispatcher if the dispatch skill is in your context, or you were
+> started with `/dispatch` or `$dispatch`. A dispatcher reads this file only after the dispatch
+> skill's routing.md sends it here. If your model or effort is below the `orchestration` route, stop
+> reading. Follow option 2 of the "Orchestrate" section in routing.md: launch an independent
+> orchestrator by the harness file. Do not ask the user to accept your weaker model.
 
 | File | Read it |
 | --- | --- |
@@ -42,25 +48,33 @@ Read the setup files in one batch. Do not read this file again if it is already 
 
 ## 2. Setup
 
+Do step 4 before you write any file. A weaker model must not run the plan, even a small one.
+
 1. If the plan file already has a ledger, resume from it (§9).
 2. Detect the harness from your tools. Load deferred tools first if the harness has a tool search.
-   Take the first match. The tools decide, not the product name.
+   Take the first match. The tools decide, not the product name. Check the rows in order. Read only
+   the file of the row that matched, and write that harness name in the run header.
 
    | Tools | Harness file |
    | --- | --- |
    | `create_session`, `send_message`, `get_current_session` from a `host` server | [vscode-host.md](harnesses/vscode-host.md) |
+   | `HC_TERMINAL_ID` is set and `hc server status` returns JSON (check once in the shell) | [herdr.md](harnesses/herdr.md) |
    | `Agent` and `SendMessage` | [claude-code.md](harnesses/claude-code.md) |
-   | Native Codex with `HERDR_ENV=1` and available `herdr` CLI (check once in shell) | [herdr.md](harnesses/herdr.md) (experimental) |
    | `spawn_agent` and `wait_agent` | [codex.md](harnesses/codex.md) |
    | None of these | Stop. Delegation is not supported here. |
 
    The provider is the vendor of your own model: [anthropic.md](providers/anthropic.md) or
    [openai.md](providers/openai.md). If there is no file for it, or the file has no values for your
-   harness, stop and say so. Herdr uses the native Codex provider model and effort values. If a tool or a parameter that the harness file names is missing, stop
-   and say which one. For Herdr, check the shell CLI capabilities instead of native spawn tools.
+   harness, stop and say so. Herdr takes its values from the provider file's "Herdr" section.
+   If a tool or a parameter that the harness file names is missing, stop and say which one.
 3. Resolve the profile and any route overrides.
-4. Compare your own model and effort with the `orchestration` route. If yours are weaker, tell the
-   user and give the launch command. Continue only if the user accepts it.
+4. Compare your own model and effort with the `orchestration` route by the "Meets the route" table
+   in the dispatch skill. If yours are weaker:
+   - If you are a dispatcher (see the gate at the top), stop here. Go back to the "Orchestrate"
+     section of the dispatch skill's routing.md and launch an independent orchestrator.
+   - Otherwise tell the user and give the launch command. Continue only if the user accepts the
+     weaker model by name. A general approval of the run is not that acceptance.
+   Record the comparison in the run header.
 5. Load the repo's rules: its instruction file, and the skills it names for this work.
 6. Write or find the plan file, where the repo keeps plans. If there is no such place, ask once.
 7. Add the run header and the ledger. They are the only source of state.
@@ -69,6 +83,7 @@ Read the setup files in one batch. Do not read this file again if it is already 
    Harness: <name, version if known> | Provider: <name> | Profile: <name> (<source>)
    Max concurrent: <n> | Autonomy: <level> | Callback address: <address, or n/a>
    Session: <your session id, or unknown> | Models offered: <checked list, or not checked>
+   Model check: <your model / effort> vs <orchestration route> → <meets | weaker, accepted by the user>
    ```
 
    | Id | Title | Assignment | Depends on | Status | Requested | Actual | Child | Output | Verdict | Receipt |
