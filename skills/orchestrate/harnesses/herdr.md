@@ -9,7 +9,9 @@ the "Herdr" section of the provider file. This file names no model and no agent.
 ## Setup
 
 - Select this file when `HC_TERMINAL_ID` is set and `hc server status` returns JSON. That value is
-  your own address and your callback address.
+  your own address and your callback address. Run this check before you judge any other harness row
+  by tool presence. `Agent` and `SendMessage` are present in every Claude Code session, Herdr
+  included, so tool presence alone never rules this row out.
 - Run `hc --skill` once per session. The installed binary is the authority for syntax.
 - Read the "Herdr" section of the provider file. If it is missing, stop and say so.
 - Never run `hc server stop` or `hc server restart`. Never kill or remove a terminal that you did not
