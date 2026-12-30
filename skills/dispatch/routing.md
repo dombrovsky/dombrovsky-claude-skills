@@ -4,15 +4,17 @@ Read this only for the one-agent route, the orchestrate route, or an independent
 
 ## Find the harness
 
-| Tools | Harness file in the `orchestrate` skill |
-| --- | --- |
-| `create_session`, `send_message`, `get_current_session` from a `host` server | [vscode-host.md](../orchestrate/harnesses/vscode-host.md) |
-| `HC_TERMINAL_ID` is set and `hc server status` returns JSON (check once in the shell) | [herdr.md](../orchestrate/harnesses/herdr.md) |
-| `Agent` and `SendMessage` | [claude-code.md](../orchestrate/harnesses/claude-code.md) |
-| `spawn_agent` and `wait_agent` | [codex.md](../orchestrate/harnesses/codex.md) |
-| None of these | No delegation. If your model meets the route, do the work directly. If not, tell the user, and give the route model. |
+Test the rows in order. Take the first match. Run each test; tool presence alone never skips a row.
 
-Take the first match. Herdr takes its values from the provider file's "Herdr" section.
+| Priority | Harness | Test | Harness file in the `orchestrate` skill |
+| --- | --- | --- | --- |
+| 1 | Herdr | Shell: `HC_TERMINAL_ID` is set and `hc server status` returns JSON | [herdr.md](../orchestrate/harnesses/herdr.md) |
+| 2 | VS Code agent host | Tools `create_session`, `send_message`, `get_current_session` from a `host` server | [vscode-host.md](../orchestrate/harnesses/vscode-host.md) |
+| 3 | Claude Code (fallback) | Tools `Agent` and `SendMessage` | [claude-code.md](../orchestrate/harnesses/claude-code.md) |
+| 4 | Codex | Tools `spawn_agent` and `wait_agent` | [codex.md](../orchestrate/harnesses/codex.md) |
+| 5 | None | No test matched | No delegation. If your model meets the route, do the work directly. If not, tell the user, and give the route model. |
+
+Herdr takes its values from the provider file's "Herdr" section.
 Read the harness file. Spawn every child as a leaf, with the runtime restriction that the file
 names.
 
